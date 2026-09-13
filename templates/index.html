@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Study Assistant</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body class="bg-light">
+
+
+    <!-- ============================== -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================== -->
+
+    <nav class="navbar navbar-dark bg-primary">
+
+        <div class="container">
+
+            <span class="navbar-brand mb-0 h1">
+                🎓 AI Study Assistant
+            </span>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ============================== -->
+    <!-- MAIN CONTAINER -->
+    <!-- ============================== -->
+
+    <div class="container mt-5">
+
+
+        <!-- ============================== -->
+        <!-- PAGE HEADING -->
+        <!-- ============================== -->
+
+        <div class="text-center mb-4">
+
+            <h1>
+                Study Smarter with AI 🤖
+            </h1>
+
+            <p class="text-muted">
+                Upload notes, summarize, ask questions and generate quizzes.
+            </p>
+
+        </div>
+
+
+
+        <!-- ============================== -->
+        <!-- STUDY MATERIAL CARD -->
+        <!-- ============================== -->
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4>
+                    📚 Enter Your Study Material
+                </h4>
+
+
+                <!-- STUDY MATERIAL -->
+
+                <textarea
+                    id="studyMaterial"
+                    class="form-control mt-3"
+                    rows="10"
+                    placeholder="Paste your notes or study material here..."
+                    oninput="updateMaterialCount()"
+                ></textarea>
+
+
+
+                <!-- WORD AND CHARACTER COUNT -->
+
+                <div class="d-flex justify-content-between mt-2">
+
+                    <small class="text-muted">
+
+                        Words:
+                        <span id="wordCount">0</span>
+
+                    </small>
+
+
+                    <small class="text-muted">
+
+                        Characters:
+                        <span id="characterCount">0</span>
+
+                    </small>
+
+                </div>
+
+
+
+                <!-- ============================== -->
+                <!-- PDF UPLOAD -->
+                <!-- ============================== -->
+
+                <div class="mt-4">
+
+                    <label
+                        for="pdfFile"
+                        class="form-label fw-bold"
+                    >
+                        📄 Upload Study PDF
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="pdfFile"
+                        class="form-control"
+                        accept=".pdf,application/pdf"
+                    >
+
+
+                    <button
+                        class="btn btn-secondary mt-2"
+                        onclick="uploadPDF()"
+                    >
+                        📤 Upload PDF
+                    </button>
+
+                </div>
+
+
+
+                <!-- ============================== -->
+                <!-- ACTION BUTTONS -->
+                <!-- ============================== -->
+
+                <div class="d-flex gap-2 mt-3 flex-wrap">
+
+
+                    <!-- SUMMARIZE -->
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="summarizeText()"
+                    >
+                        🤖 Summarize
+                    </button>
+
+
+
+                    <!-- ASK QUESTION -->
+
+                    <button
+                        class="btn btn-success"
+                        onclick="askQuestion()"
+                    >
+                        ❓ Ask Question
+                    </button>
+
+
+
+                    <!-- QUIZ DIFFICULTY -->
+
+                    <select
+                        id="quizDifficulty"
+                        class="form-select"
+                        style="width: 150px;"
+                    >
+
+                        <option value="easy">
+                            Easy
+                        </option>
+
+                        <option
+                            value="medium"
+                            selected
+                        >
+                            Medium
+                        </option>
+
+                        <option value="hard">
+                            Hard
+                        </option>
+
+                    </select>
+
+
+
+                    <!-- GENERATE QUIZ -->
+
+                    <button
+                        class="btn btn-warning"
+                        onclick="generateQuiz()"
+                    >
+                        📝 Generate Quiz
+                    </button>
+
+
+
+                    <!-- CLEAR -->
+
+                    <button
+                        class="btn btn-danger"
+                        onclick="clearStudyMaterial()"
+                    >
+                        🧹 Clear
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- ============================== -->
+                <!-- RESULT SECTION -->
+                <!-- ============================== -->
+
+                <div class="mt-4">
+
+                    <h4>
+                        📖 AI Response
+                    </h4>
+
+
+                    <div
+                        id="summaryResult"
+                        class="alert alert-secondary"
+                    >
+                        Your AI-generated response will appear here.
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- ABOUT SECTION -->
+    <!-- ============================== -->
+
+    <div class="container mt-5 mb-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h3>
+                    💡 About AI Study Assistant
+                </h3>
+
+
+                <p class="text-muted mt-3">
+
+                    AI Study Assistant is a web-based learning tool
+                    designed to help students study more effectively
+                    using Artificial Intelligence.
+
+                </p>
+
+
+
+                <div class="row mt-4">
+
+
+                    <!-- SMART SUMMARIES -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="card h-100">
+
+                            <div class="card-body">
+
+                                <h5>
+                                    📚 Smart Summaries
+                                </h5>
+
+                                <p class="text-muted">
+
+                                    Convert lengthy study material
+                                    into simple and organized summaries.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ASK QUESTIONS -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="card h-100">
+
+                            <div class="card-body">
+
+                                <h5>
+                                    ❓ Ask Questions
+                                </h5>
+
+                                <p class="text-muted">
+
+                                    Ask questions about your study
+                                    material and get AI-powered answers.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PRACTICE QUIZZES -->
+
+                    <div class="col-md-4 mb-3">
+
+                        <div class="card h-100">
+
+                            <div class="card-body">
+
+                                <h5>
+                                    📝 Practice Quizzes
+                                </h5>
+
+                                <p class="text-muted">
+
+                                    Generate interactive quizzes with
+                                    different difficulty levels.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================== -->
+    <!-- FOOTER -->
+    <!-- ============================== -->
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+
+        <div class="container">
+
+            <h5>
+                🎓 AI Study Assistant
+            </h5>
+
+
+            <p class="mb-1">
+                Learn smarter. Practice better. Achieve more.
+            </p>
+
+
+            <small class="text-secondary">
+
+                Built using Python, Flask, Bootstrap and Google Gemini AI.
+
+            </small>
+
+
+            <p class="mt-3 mb-0">
+
+                © 2026 AI Study Assistant
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ============================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================== -->
+
+    <script>
+
+
+        // ==========================================
+        // WORD AND CHARACTER COUNTER
+        // ==========================================
+
+        function updateMaterialCount() {
+
+            const material =
+                document.getElementById(
+                    "studyMaterial"
+                ).value;
+
+
+            const characterCount =
+                material.length;
+
+
+            let wordCount = 0;
+
+
+            if (material.trim() !== "") {
+
+                wordCount =
+                    material
+                        .trim()
+                        .split(/\s+/)
+                        .length;
+
+            }
+
+
+            document.getElementById(
+                "wordCount"
+            ).innerText =
+                wordCount;
+
+
+            document.getElementById(
+                "characterCount"
+            ).innerText =
+                characterCount;
+
+        }
+
+
+
+        // ==========================================
+        // CLEAR STUDY MATERIAL
+        // ==========================================
+
+        function clearStudyMaterial() {
+
+            const material =
+                document.getElementById(
+                    "studyMaterial"
+                );
+
+
+            const fileInput =
+                document.getElementById(
+                    "pdfFile"
+                );
+
+
+            const result =
+                document.getElementById(
+                    "summaryResult"
+                );
+
+
+            const difficulty =
+                document.getElementById(
+                    "quizDifficulty"
+                );
+
+
+            material.value = "";
+
+
+            fileInput.value = "";
+
+
+            difficulty.value = "medium";
+
+
+            document.getElementById(
+                "wordCount"
+            ).innerText = "0";
+
+
+            document.getElementById(
+                "characterCount"
+            ).innerText = "0";
+
+
+            result.innerText =
+                "Your AI-generated response will appear here.";
+
+
+            result.className =
+                "alert alert-secondary";
+
+        }
+
+
+
+        // ==========================================
+        // SUMMARIZE STUDY MATERIAL
+        // ==========================================
+
+        async function summarizeText() {
+
+            const material =
+                document.getElementById(
+                    "studyMaterial"
+                ).value;
+
+
+            if (material.trim() === "") {
+
+                alert(
+                    "Please enter some study material."
+                );
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "summaryResult"
+            ).innerText =
+                "🤖 Generating summary...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/summarize",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                material: material
+                            })
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                document.getElementById(
+                    "summaryResult"
+                ).innerText =
+                    data.summary ||
+                    "❌ Could not generate summary.";
+
+            }
+
+
+            catch (error) {
+
+                document.getElementById(
+                    "summaryResult"
+                ).innerText =
+                    "❌ Something went wrong. Please try again.";
+
+
+                console.error(error);
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // ASK QUESTION
+        // ==========================================
+
+        async function askQuestion() {
+
+            const material =
+                document.getElementById(
+                    "studyMaterial"
+                ).value;
+
+
+            if (material.trim() === "") {
+
+                alert(
+                    "Please enter some study material first."
+                );
+
+                return;
+
+            }
+
+
+            const question =
+                prompt(
+                    "Enter your question:"
+                );
+
+
+            if (
+                !question ||
+                question.trim() === ""
+            ) {
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "summaryResult"
+            ).innerText =
+                "🤖 Thinking...";
+
+
+            try {
+
+                const formData =
+                    new URLSearchParams();
+
+
+                formData.append(
+                    "question",
+                    question
+                );
+
+
+                formData.append(
+                    "material",
+                    material
+                );
+
+
+                const response =
+                    await fetch(
+                        "/ask",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/x-www-form-urlencoded"
+                            },
+
+                            body: formData
+                        }
+                    );
+
+
+                const data =
+                    await response.text();
+
+
+                document.getElementById(
+                    "summaryResult"
+                ).innerText =
+                    data;
+
+            }
+
+
+            catch (error) {
+
+                document.getElementById(
+                    "summaryResult"
+                ).innerText =
+                    "❌ Something went wrong. Please try again.";
+
+
+                console.error(error);
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // GENERATE INTERACTIVE QUIZ
+        // ==========================================
+
+        async function generateQuiz() {
+
+            const material =
+                document.getElementById(
+                    "studyMaterial"
+                ).value.trim();
+
+
+            if (material === "") {
+
+                alert(
+                    "Please enter some study material first."
+                );
+
+                return;
+
+            }
+
+
+            const difficulty =
+                document.getElementById(
+                    "quizDifficulty"
+                ).value;
+
+
+            const result =
+                document.getElementById(
+                    "summaryResult"
+                );
+
+
+            result.innerHTML =
+                "📝 Generating " +
+                difficulty +
+                " quiz...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/quiz",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                material:
+                                    material,
+
+                                difficulty:
+                                    difficulty
+
+                            })
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !response.ok ||
+                    !data.quiz ||
+                    data.quiz.length === 0
+                ) {
+
+                    result.innerHTML =
+                        "❌ Could not generate the quiz. Please try again.";
+
+                    return;
+
+                }
+
+
+
+                // ==================================
+                // QUIZ VARIABLES
+                // ==================================
+
+                let currentQuestion = 0;
+
+                let score = 0;
+
+
+
+                // ==================================
+                // SHOW QUESTION
+                // ==================================
+
+                function showQuestion() {
+
+                    const question =
+                        data.quiz[
+                            currentQuestion
+                        ];
+
+
+                    result.innerHTML = `
+
+                        <div class="card shadow-sm">
+
+                            <div class="card-body">
+
+                                <h4 class="mb-3">
+                                    📝 ${difficulty.toUpperCase()}
+                                    Interactive Quiz
+                                </h4>
+
+
+                                <div class="progress mb-4">
+
+                                    <div
+                                        class="progress-bar"
+                                        role="progressbar"
+                                        style="width: ${
+                                            (
+                                                (
+                                                    currentQuestion + 1
+                                                )
+                                                /
+                                                data.quiz.length
+                                            ) * 100
+                                        }%"
+                                    >
+                                        Question
+                                        ${currentQuestion + 1}
+                                        /
+                                        ${data.quiz.length}
+                                    </div>
+
+                                </div>
+
+
+                                <h5 class="mb-4">
+
+                                    Question
+                                    ${currentQuestion + 1}
+                                    of
+                                    ${data.quiz.length}
+
+                                </h5>
+
+
+                                <p class="fs-5 fw-bold">
+
+                                    ${question.question}
+
+                                </p>
+
+
+                                <div id="quizOptions"></div>
+
+
+                                <div
+                                    id="quizFeedback"
+                                    class="mt-3"
+                                ></div>
+
+
+                                <button
+                                    id="submitAnswer"
+                                    class="btn btn-primary mt-3"
+                                >
+                                    ✅ Submit Answer
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+
+                    const optionsContainer =
+                        document.getElementById(
+                            "quizOptions"
+                        );
+
+
+                    question.options.forEach(
+                        (option, index) => {
+
+                            optionsContainer.innerHTML += `
+
+                                <div class="form-check mb-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="quizAnswer"
+                                        id="option${index}"
+                                        value="${option}"
+                                    >
+
+
+                                    <label
+                                        class="form-check-label"
+                                        for="option${index}"
+                                    >
+                                        ${option}
+                                    </label>
+
+                                </div>
+
+                            `;
+
+                        }
+                    );
+
+
+                    document
+                        .getElementById(
+                            "submitAnswer"
+                        )
+                        .addEventListener(
+                            "click",
+                            checkAnswer
+                        );
+
+                }
+
+
+
+                // ==================================
+                // CHECK ANSWER
+                // ==================================
+
+                function checkAnswer() {
+
+                    const selected =
+                        document.querySelector(
+                            'input[name="quizAnswer"]:checked'
+                        );
+
+
+                    const feedback =
+                        document.getElementById(
+                            "quizFeedback"
+                        );
+
+
+                    if (!selected) {
+
+                        feedback.innerHTML = `
+
+                            <div class="alert alert-warning">
+
+                                ⚠️ Please select an answer.
+
+                            </div>
+
+                        `;
+
+                        return;
+
+                    }
+
+
+                    const correctAnswer =
+                        data.quiz[
+                            currentQuestion
+                        ].answer;
+
+
+                    if (
+                        selected.value ===
+                        correctAnswer
+                    ) {
+
+                        score++;
+
+
+                        feedback.innerHTML = `
+
+                            <div class="alert alert-success">
+
+                                ✅ Correct!
+
+                            </div>
+
+                        `;
+
+                    }
+
+
+                    else {
+
+                        feedback.innerHTML = `
+
+                            <div class="alert alert-danger">
+
+                                ❌ Incorrect!
+
+                                <br>
+
+                                Correct answer:
+
+                                <strong>
+                                    ${correctAnswer}
+                                </strong>
+
+                            </div>
+
+                        `;
+
+                    }
+
+
+
+                    // DISABLE OPTIONS
+
+                    document
+                        .querySelectorAll(
+                            'input[name="quizAnswer"]'
+                        )
+                        .forEach(
+                            input => {
+                                input.disabled = true;
+                            }
+                        );
+
+
+                    // DISABLE SUBMIT
+
+                    document
+                        .getElementById(
+                            "submitAnswer"
+                        )
+                        .disabled = true;
+
+
+
+                    // NEXT BUTTON
+
+                    const nextButton =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    nextButton.className =
+                        "btn btn-success mt-2 ms-2";
+
+
+                    if (
+                        currentQuestion ===
+                        data.quiz.length - 1
+                    ) {
+
+                        nextButton.innerText =
+                            "🏆 View Final Result";
+
+                    }
+
+                    else {
+
+                        nextButton.innerText =
+                            "➡️ Next Question";
+
+                    }
+
+
+                    feedback.appendChild(
+                        nextButton
+                    );
+
+
+                    nextButton.addEventListener(
+                        "click",
+                        function () {
+
+                            currentQuestion++;
+
+
+                            if (
+                                currentQuestion <
+                                data.quiz.length
+                            ) {
+
+                                showQuestion();
+
+                            }
+
+                            else {
+
+                                showFinalScore();
+
+                            }
+
+                        }
+                    );
+
+                }
+
+
+
+                // ==================================
+                // FINAL SCORE
+                // ==================================
+
+                function showFinalScore() {
+
+                    const percentage =
+                        Math.round(
+                            (
+                                score /
+                                data.quiz.length
+                            ) * 100
+                        );
+
+
+                    let message = "";
+
+
+                    if (percentage === 100) {
+
+                        message =
+                            "🌟 Perfect score! Excellent work!";
+
+                    }
+
+                    else if (percentage >= 80) {
+
+                        message =
+                            "🎉 Great job! Keep it up!";
+
+                    }
+
+                    else if (percentage >= 60) {
+
+                        message =
+                            "👍 Good effort! Keep practicing.";
+
+                    }
+
+                    else {
+
+                        message =
+                            "📚 Keep studying and try again!";
+
+                    }
+
+
+                    result.innerHTML = `
+
+                        <div
+                            class="card shadow-sm text-center"
+                        >
+
+                            <div class="card-body p-5">
+
+                                <h3>
+                                    🎉 Quiz Completed!
+                                </h3>
+
+
+                                <p class="text-muted">
+                                    ${message}
+                                </p>
+
+
+                                <h1 class="display-4 mt-4">
+
+                                    ${score}
+                                    /
+                                    ${data.quiz.length}
+
+                                </h1>
+
+
+                                <h4 class="mt-3">
+
+                                    Score:
+                                    ${percentage}%
+
+                                </h4>
+
+
+                                <p class="mt-3">
+
+                                    Difficulty:
+
+                                    <strong>
+                                        ${difficulty.toUpperCase()}
+                                    </strong>
+
+                                </p>
+
+
+                                <button
+                                    id="restartQuiz"
+                                    class="btn btn-primary mt-3"
+                                >
+                                    🔄 Restart Quiz
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+
+                    document
+                        .getElementById(
+                            "restartQuiz"
+                        )
+                        .addEventListener(
+                            "click",
+                            function () {
+
+                                currentQuestion = 0;
+
+                                score = 0;
+
+                                showQuestion();
+
+                            }
+                        );
+
+                }
+
+
+            }
+
+
+            catch (error) {
+
+                result.innerHTML =
+                    "❌ Something went wrong while generating the quiz.";
+
+
+                console.error(
+                    "Quiz Error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // UPLOAD PDF
+        // ==========================================
+
+        async function uploadPDF() {
+
+            const fileInput =
+                document.getElementById(
+                    "pdfFile"
+                );
+
+
+            const file =
+                fileInput.files[0];
+
+
+            if (!file) {
+
+                alert(
+                    "Please select a PDF file first."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                !file.name
+                    .toLowerCase()
+                    .endsWith(".pdf")
+            ) {
+
+                alert(
+                    "Please select a PDF file."
+                );
+
+                return;
+
+            }
+
+
+            const result =
+                document.getElementById(
+                    "summaryResult"
+                );
+
+
+            result.innerText =
+                "📄 Reading PDF...";
+
+
+            try {
+
+                const formData =
+                    new FormData();
+
+
+                formData.append(
+                    "file",
+                    file
+                );
+
+
+                const response =
+                    await fetch(
+                        "/upload_pdf",
+                        {
+                            method: "POST",
+
+                            body: formData
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    result.innerText =
+                        "❌ " +
+                        (
+                            data.error ||
+                            "Could not upload PDF."
+                        );
+
+                    return;
+
+                }
+
+
+                // ADD PDF TEXT TO TEXTAREA
+
+                document.getElementById(
+                    "studyMaterial"
+                ).value =
+                    data.text;
+
+
+                // UPDATE COUNTER
+
+                updateMaterialCount();
+
+
+                result.innerText =
+                    "✅ PDF uploaded successfully! " +
+                    "The extracted text has been added to your study material.";
+
+
+                // CLEAR FILE INPUT
+
+                fileInput.value = "";
+
+            }
+
+
+            catch (error) {
+
+                result.innerText =
+                    "❌ Something went wrong while uploading the PDF.";
+
+
+                console.error(
+                    "PDF Error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // INITIALIZE COUNTER
+        // ==========================================
+
+        updateMaterialCount();
+
+
+    </script>
+
+
+</body>
+
+</html>
